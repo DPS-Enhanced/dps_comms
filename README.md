@@ -1,4 +1,4 @@
-# dps_voice
+# dps_comms
 
 Voice chat for Qbox servers on FiveM for GTAV Enhanced.
 
@@ -21,14 +21,14 @@ on the new system.
 
 ```cfg
 voice_internal
-ensure dps_voice
+ensure dps_comms
 ```
 
 2. Do not run pma-voice as well.
 3. Look for this line in the console:
 
 ```
-[dps_voice] v0.1.0 ready: 3 talking distances (voice channels 0, 1, 2)
+[dps_comms] v0.1.1 ready: 3 talking distances (voice channels 0, 1, 2)
 ```
 
 Needs `ox_lib`.
@@ -65,6 +65,12 @@ Server exports, the same names pma-voice uses:
 
 Client exports: `setRadioChannel`, `removePlayerFromRadio`, `setMuted`, `setRadioVolume`,
 `getRadioVolume`, `setCallVolume`, `getCallVolume`.
+
+## The name
+
+This resource was called `dps_voice` until v0.1.1. It still answers to that name, so a script
+that calls `exports.dps_voice` keeps working. The name changed because DPS also has a script for
+spoken NPC lines, and two things called voice was one too many.
 
 ## Known limits
 

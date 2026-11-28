@@ -1,4 +1,4 @@
--- dps_voice, server side.
+-- dps_comms, server side.
 --
 -- FiveM for GTAV Enhanced replaced Mumble with a voice system the SERVER owns: the server makes
 -- channels and decides who is in them, who is muted and who is deaf. Clients cannot join a channel
@@ -176,11 +176,11 @@ end)
 
 -- A player may change their OWN radio frequency, talking distance and mute. Phone calls are not on
 -- this list on purpose: only a server script may put a player in a call, so nobody can listen in.
-RegisterNetEvent('dps_voice:setRadio', function(frequency)
+RegisterNetEvent('dps_comms:setRadio', function(frequency)
     setPlayerRadio(source, frequency)
 end)
 
-RegisterNetEvent('dps_voice:radioTalk', function(talking)
+RegisterNetEvent('dps_comms:radioTalk', function(talking)
     local src = source
     local radio = radios[playerRadio[src]]
     if not radio then return end
@@ -194,7 +194,7 @@ lib.addCommand('voicetest', {
     help = 'Voice: show which voice channels you are in',
     restricted = 'group.admin',
 }, function(source)
-    if source == 0 then return print('[dps_voice] /voicetest is for a player in game') end
+    if source == 0 then return print('[dps_comms] /voicetest is for a player in game') end
     if not ready then
         return TriggerClientEvent('ox_lib:notify', source, { title = 'Voice', description = 'Voice is OFF. See the server console.', type = 'error' })
     end
@@ -224,15 +224,15 @@ lib.addCommand('voicetest', {
     lines[#lines + 1] = ('Mic muted by you: %s'):format(micMuted[source] and 'yes' or 'no')
 
     local text = table.concat(lines, '  \n')
-    print(('[dps_voice] /voicetest for %s (%d)\n  %s'):format(GetPlayerName(source), source, table.concat(lines, '\n  ')))
-    TriggerClientEvent('ox_lib:notify', source, { id = 'dps_voice_test', title = 'Voice test', description = text, type = 'inform', duration = 12000 })
+    print(('[dps_comms] /voicetest for %s (%d)\n  %s'):format(GetPlayerName(source), source, table.concat(lines, '\n  ')))
+    TriggerClientEvent('ox_lib:notify', source, { id = 'dps_comms_test', title = 'Voice test', description = text, type = 'inform', duration = 12000 })
 end)
 
-RegisterNetEvent('dps_voice:setMuted', function(muted)
+RegisterNetEvent('dps_comms:setMuted', function(muted)
     setPlayerMuted(source, muted == true)
 end)
 
-RegisterNetEvent('dps_voice:cycleRange', function()
+RegisterNetEvent('dps_comms:cycleRange', function()
     local src = source
     if not ready or not playerRange[src] then return end
 
@@ -241,7 +241,7 @@ RegisterNetEvent('dps_voice:cycleRange', function()
 
     if config.notifyRange then
         TriggerClientEvent('ox_lib:notify', src, {
-            id = 'dps_voice_range',
+            id = 'dps_comms_range',
             title = 'Voice',
             description = ('Talking distance: %s'):format(config.ranges[nextIndex].name),
             type = 'inform',
@@ -283,8 +283,8 @@ CreateThread(function()
     end)
 
     if not ok then
-        print(('^1[dps_voice]^7 voice is OFF: %s'):format(problem))
-        print('^1[dps_voice]^7 check that server.cfg has the line: voice_internal')
+        print(('^1[dps_comms]^7 voice is OFF: %s'):format(problem))
+        print('^1[dps_comms]^7 check that server.cfg has the line: voice_internal')
         return
     end
 
@@ -293,6 +293,6 @@ CreateThread(function()
         addToProximity(tonumber(id) --[[@as integer]])
     end
 
-    print(('^2[dps_voice]^7 v%s ready: %d talking distances (voice channels %s)'):format(
+    print(('^2[dps_comms]^7 v%s ready: %d talking distances (voice channels %s)'):format(
         GetResourceMetadata(GetCurrentResourceName(), 'version', 0), #proximity, table.concat(proximity, ', ')))
 end)
