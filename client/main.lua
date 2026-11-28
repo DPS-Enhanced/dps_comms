@@ -1,4 +1,4 @@
--- dps_voice, client side.
+-- dps_comms, client side.
 -- The server owns every voice channel (see server/main.lua). This file is only the two keys and the
 -- client exports that scripts written for pma-voice expect to find.
 
@@ -19,22 +19,22 @@ local function radioTalk(talking)
     if talking and radioChannel() <= 0 then return end
 
     onRadio = talking
-    TriggerServerEvent('dps_voice:radioTalk', talking)
+    TriggerServerEvent('dps_comms:radioTalk', talking)
     -- Same local event pma-voice fires, so "on air" indicators in other scripts light up.
     TriggerEvent('pma-voice:radioActive', talking)
 end
 
 lib.addKeybind({
-    name = 'dps_voice_range',
+    name = 'dps_comms_range',
     description = 'Voice: change how far your voice carries',
     defaultKey = config.rangeKey,
     onPressed = function()
-        TriggerServerEvent('dps_voice:cycleRange')
+        TriggerServerEvent('dps_comms:cycleRange')
     end,
 })
 
 lib.addKeybind({
-    name = 'dps_voice_radio',
+    name = 'dps_comms_radio',
     description = 'Voice: talk on the radio (hold)',
     defaultKey = config.radioKey,
     onPressed = function() radioTalk(true) end,
@@ -51,15 +51,15 @@ end)
 
 -- Client exports with pma-voice's names.
 exports('setRadioChannel', function(frequency)
-    TriggerServerEvent('dps_voice:setRadio', frequency)
+    TriggerServerEvent('dps_comms:setRadio', frequency)
 end)
 
 exports('removePlayerFromRadio', function()
-    TriggerServerEvent('dps_voice:setRadio', 0)
+    TriggerServerEvent('dps_comms:setRadio', 0)
 end)
 
 exports('setMuted', function(muted)
-    TriggerServerEvent('dps_voice:setMuted', muted == true)
+    TriggerServerEvent('dps_comms:setMuted', muted == true)
 end)
 
 -- Volume: the new voice API has no documented volume control yet, so these remember the number and

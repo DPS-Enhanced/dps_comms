@@ -2,11 +2,11 @@ fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
 
-name 'dps_voice'
+name 'dps_comms'
 author 'DPS Enhanced'
 description 'Voice for FiveM for GTAV Enhanced: talking distance, radio and phone calls on the new server voice API. Answers to the pma-voice calls other scripts already use.'
-version '0.1.0'
-repository 'https://github.com/DPS-Enhanced/dps-enhanced'
+version '0.1.1'
+repository 'https://github.com/DPS-Enhanced/dps_comms'
 license 'GPL-3.0-or-later'
 
 shared_scripts {
@@ -25,3 +25,6 @@ dependency 'ox_lib'
 -- Scripts written for pma-voice call exports['pma-voice']. This line sends those calls here.
 -- Do not run pma-voice next to this resource.
 provide 'pma-voice'
+
+-- This resource was named dps_voice until v0.1.1. Scripts that call exports.dps_voice still work.
+provide 'dps_voice'
