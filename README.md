@@ -44,7 +44,8 @@ Players can change both in Settings, Key Bindings, FiveM.
 
 ## Change it
 
-Everything is in `config.lua`: the talking distances, which one players start on, and the two keys.
+Everything is in `config.lua`: the talking distances, which one players start on, the two keys,
+and `notifyRange`, the notice shown when the talking distance changes.
 
 ## Check it is working
 
@@ -65,6 +66,10 @@ Server exports, the same names pma-voice uses:
 
 Client exports: `setRadioChannel`, `removePlayerFromRadio`, `setMuted`, `setRadioVolume`,
 `getRadioVolume`, `setCallVolume`, `getCallVolume`.
+
+Player state, the same names pma-voice uses: `proximity` (`index`, `distance`, `mode`),
+`radioChannel` and `callChannel`. 0 means none. The client event `pma-voice:radioActive` fires
+with `true` or `false` when the radio key is pressed and released.
 
 ## The name
 
