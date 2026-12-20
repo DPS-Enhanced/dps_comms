@@ -12,8 +12,9 @@ on the new system.
 - **Radio.** Join a frequency. Everyone on it hears you while you hold the talk key.
 - **Phone calls.** A private channel per call. Nobody can listen in, because only the server can
   put a player in a channel.
-- **Works with scripts written for pma-voice.** It answers to pma-voice's name and uses the same
-  export names, so a phone or radio script that calls pma-voice needs no change.
+- **Works with scripts written for pma-voice.** It answers to pma-voice's name and to the
+  pma-voice exports listed under "For other scripts" below. A phone or radio script that calls
+  only those needs no change. A script that calls any other pma-voice export needs a change.
 
 ## Install
 
